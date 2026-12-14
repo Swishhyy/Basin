@@ -7,22 +7,11 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Microsoft.Win32;
-using System.Runtime.InteropServices;
 
 namespace Basin;
 
 public partial class MainWindow : Window
 {
-
-    [StructLayout(LayoutKind.Sequential)]
-    struct MemoryInfo
-    {
-        public uint length, load;
-        public ulong TotalPhysicalMemory, AvailablePhysicalMemory, pageTotal, pageFree, virtualTotal, virtualFree, extended;
-    }
-    [DllImport("kernel32.dll")]
-    static extern bool GlobalMemoryStatusEx(ref MemoryInfo info);
-
     [STAThread]
     public static void Main() => new Application().Run(new MainWindow());
 
@@ -55,9 +44,8 @@ public partial class MainWindow : Window
         };
         timer.Tick += (_, _) =>
         {
-            var info = new MemoryInfo { length = (uint)Marshal.SizeOf<MemoryInfo>() };
-            if (!GlobalMemoryStatusEx(ref info)) return;
-            Memory.Text = (operation == null ? "" : $"{elapsed.Elapsed:mm\\:ss}    /    ") + $"{info.AvailablePhysicalMemory / 1073741824d:F1} / {info.TotalPhysicalMemory / 1073741824d:F0} GiB RAM free";
+            if (SystemMemory.Read() is not { } info) return;
+            Memory.Text = (operation == null ? "" : $"{elapsed.Elapsed:mm\\:ss}    /    ") + $"{info.Available / 1073741824d:F1} / {info.Total / 1073741824d:F0} GiB RAM free";
         };
         timer.Start();
     }

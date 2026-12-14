@@ -9,13 +9,6 @@ public partial class MainWindow
 {
     const string CodeTask = "Write only a Python function merge_ranges(intervals) taking unsorted integer pairs. Normalize reversed endpoints. Return a sorted list of tuples merging overlaps and shared endpoints but not adjacent disjoint intervals. Preserve input. Add two concise inline comments. No markdown.";
     const string ProseTask = "In about 100 words, explain to an IT student why a 17 GB local language model can run on a 12 GB GPU with 64 GB system RAM yet feel slow. Include an example bandwidth calculation and one practical tradeoff. Use plain language.";
-    record Trial(Strategy Mode, double Code, double Prose, bool Match)
-    {
-        // Harmonic mean gives each workload the same token budget.
-        public double Score => 2 / (1 / Code + 1 / Prose);
-        public string Label => Mode.Label;
-        public override string ToString() => $"{Label}    /    Python {Code:F1}    /    Explanation {Prose:F1}    /    {Score:F1} tok/s   /   {(Match ? "Matched" : "Different output, excluded")}";
-    }
 
     string NativeProfile => Path.Combine(profiles, digests[Model] + "-" + hardwareKey + "-verified.json");
     Strategy SavedStrategy()
@@ -70,8 +63,7 @@ public partial class MainWindow
             var token = operation.Token;
             var completed = new List<Trial>();
             var meta = await Post("show", new { model = Model }, token);
-            bool mtp = meta.GetProperty("model_info").EnumerateObject().Any(p =>
-                p.Name.EndsWith(".nextn_predict_layers") && p.Value.ValueKind == JsonValueKind.Number && p.Value.GetInt32() > 0);
+            bool mtp = ModelInfo.HasPredictionHead(meta.GetProperty("model_info"));
             var modes = Strategy.Candidates(mtp, Environment.ProcessorCount);
             (string Code, string Prose) baseline = default;
             foreach (var mode in modes)

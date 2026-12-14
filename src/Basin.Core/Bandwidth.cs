@@ -3,7 +3,7 @@ using System.Numerics;
 
 namespace Basin;
 
-static class Bandwidth
+public static class Bandwidth
 {
     // Touch every page before timing. Each worker reads a disjoint region.
     public static double Sample(CancellationToken token)
