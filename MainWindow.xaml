@@ -1,0 +1,58 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Basin.MainWindow" Title="Basin  /  Local AI" Width="910" Height="720" MinWidth="790" MinHeight="540" Background="#10151E" Foreground="#EEF3FA" FontFamily="Segoe UI" FontSize="15" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="16,9"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="#CAD6E7"/>
+            <Setter Property="Foreground" Value="#10151E"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel>
+            <TextBlock Text="Basin" FontSize="30" FontWeight="SemiBold"/>
+            <TextBlock Name="Memory" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="#76E1C3"/>
+        </DockPanel>
+        <DockPanel Grid.Row="1" Margin="0,20,0,12">
+            <Button DockPanel.Dock="Right" Name="Clear" Click="Reset">New chat</Button>
+            <Button DockPanel.Dock="Right" Name="Release" Click="Unload">Unload</Button>
+            <Button DockPanel.Dock="Right" Name="Import" Click="AddFile">Import GGUF</Button>
+            <Button DockPanel.Dock="Right" Name="Benchmark" Click="TuneClick">Benchmark</Button>
+            <ComboBox Name="Models" Padding="10,7" SelectionChanged="Changed"/>
+        </DockPanel>
+        <Border Grid.Row="2" Background="#202C3D" CornerRadius="8" Padding="14">
+            <StackPanel>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Name="Optimize" Click="TuneNativeClick" Padding="10,4" ToolTip="Compare prediction or CPU settings against standard replies on Python and prose. Takes several minutes.">Tune native</Button>
+                    <CheckBox VerticalAlignment="Center" Name="Prediction" HorizontalAlignment="Right" Foreground="#76E1C3" IsChecked="True" Content="Use tuned profile" ToolTip="Use a verified profile. Standard decoding is the default until tuning completes."/>
+                </DockPanel>
+                <TextBlock Name="Placement" TextWrapping="Wrap" Text="Automatic CPU + GPU placement" Foreground="#C3D2E7"/>
+                <TextBlock Name="Details" Foreground="#76E1C3" FontSize="13" TextWrapping="Wrap"/>
+                <TextBlock Name="Rate" Foreground="#FFCE89" TextWrapping="Wrap" FontSize="13"/>
+                <TextBlock Name="Report" TextWrapping="Wrap" FontSize="13" Foreground="#A6C8F8"/>
+                <ProgressBar Name="Split" Height="5" Margin="0,9,0,0" BorderThickness="0" Background="#556E92" Foreground="#62D9B7"/>
+            </StackPanel>
+        </Border>
+        <TextBox Grid.Row="3" Name="Transcript" FontSize="16" TextWrapping="Wrap" IsReadOnly="True" VerticalScrollBarVisibility="Auto" Background="Transparent" Foreground="#EEF3FA" BorderThickness="0" Padding="0,16"/>
+        <Border Grid.Row="4" Background="#1C2636" CornerRadius="10" Padding="14">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Name="Send" Background="#76E1C3" VerticalAlignment="Bottom" Click="Submit">Send</Button>
+                <TextBox Name="Prompt" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="56" MaxHeight="150" Background="Transparent" BorderThickness="0" Foreground="White" CaretBrush="White" PreviewKeyDown="Key"/>
+            </DockPanel>
+        </Border>
+        <DockPanel Grid.Row="5">
+            <CheckBox DockPanel.Dock="Right" Margin="12,10,0,0" Foreground="#76E1C3" Name="NativeMode" Content="Native llama.cpp" Click="EngineChanged" ToolTip="Text only. Uses embedded GGUF chat template. Switching clears chat."/>
+            <CheckBox DockPanel.Dock="Right" Margin="12,10,0,0" Foreground="#CAD6E7" Name="Direct" Content="Skip thinking" ToolTip="Request a direct answer on models supporting think=false."/>
+            <TextBlock Name="Status" Margin="0,10,0,0" FontSize="13" Foreground="#A9BBD3" TextWrapping="Wrap" Text="Starting local engine…"/>
+        </DockPanel>
+    </Grid>
+</Window>
