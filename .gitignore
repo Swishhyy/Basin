@@ -1,0 +1,15 @@
+# Builds and local tuning profiles
+bin/
+obj/
+Profiles/
+publish/
+
+# Editor state
+.vs/
+.idea/
+*.user
+*.suo
+
+# Local model files
+*.gguf
+*.safetensors
