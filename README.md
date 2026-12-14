@@ -37,3 +37,5 @@ flowchart TD
 **Tuning.** Native mode measures a Python task and a short explanation. It compares the exact text at temperature zero and ranks matching runs using the harmonic mean, `2 / (1/code_speed + 1/prose_speed)`. This gives slower workloads more influence. Matching two samples checks for regressions on those prompts only.
 
 **Benchmark** in native mode runs a quick 64-token counting test. In Ollama mode it compares automatic and adjusted GPU placement. Profiles are stored under `Profiles/` beside the executable.
+
+**Benchmark harness.** `Basin.Core` holds a portable benchmark harness with repeated trials, cold/warm separation and output verification. See [docs/benchmarking.md](docs/benchmarking.md). Run its tests with `dotnet test Basin.Core.Tests`.
