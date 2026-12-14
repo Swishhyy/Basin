@@ -37,10 +37,10 @@ public partial class MainWindow
     async Task<int> Candidate(CancellationToken token)
     {
         var meta = await Post("show", new { model = Model }, token);
-        int count = Blocks(meta.GetProperty("model_info"));
+        int count = ModelInfo.Blocks(meta.GetProperty("model_info"));
         if (count <= 0) throw new Exception("Model layer count unavailable.");
         double free = await GpuBudget(token);
-        return free > 0 ? Math.Min(Estimate(sizes[Model] / GiB, count, 64, free).Layers, count * 3 / 4) : count / 4;
+        return free > 0 ? Math.Min(MemoryPlanner.Estimate(sizes[Model] / GiB, count, 64, free).Layers, count * 3 / 4) : count / 4;
     }
 
     async Task ResetRunner(CancellationToken token)

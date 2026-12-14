@@ -5,12 +5,12 @@ using System.Text;
 
 namespace Basin;
 
-internal record DeviceMemory(string Name, int TotalMiB, int FreeMiB)
+public record DeviceMemory(string Name, int TotalMiB, int FreeMiB)
 {
     public int Budget => Math.Max(0, FreeMiB - 1536);
 }
 
-internal static class Hardware
+public static class Hardware
 {
     public static async Task<DeviceMemory[]> Detect(CancellationToken token)
     {
@@ -64,7 +64,7 @@ internal static class Hardware
     }
 }
 
-internal record Strategy(int Drafts = 0, int Threads = 0)
+public record Strategy(int Drafts = 0, int Threads = 0)
 {
     public string Label => Drafts > 0 ? $"MTP {Drafts}" : Threads > 0 ? $"{Threads} CPU threads" : "Standard";
     public static Strategy[] Candidates(bool supportsMtp, int cores)

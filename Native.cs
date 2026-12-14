@@ -72,10 +72,9 @@ public partial class MainWindow
         double free = devices.Sum(d => d.FreeMiB) / 1024d;
         double usable = devices.Sum(d => d.Budget) / 1024d;
         var info = (await Post("show", new { model = Model }, token)).GetProperty("model_info");
-        bool experts = info.EnumerateObject().Any(p => p.Name.EndsWith(".expert_count") && p.Value.GetInt32() > 1);
+        bool experts = ModelInfo.HasExperts(info);
         bool hostExperts = experts && free > 0 && new FileInfo(file).Length / GiB > usable;
-        bool predict = !fallback && depth > 0 && info.EnumerateObject().Any(p =>
-            p.Name.EndsWith(".nextn_predict_layers") && p.Value.ValueKind == JsonValueKind.Number && p.Value.GetInt32() > 0);
+        bool predict = !fallback && depth > 0 && ModelInfo.HasPredictionHead(info);
         int port = Random.Shared.Next(48001, 60000);
         var start = new ProcessStartInfo(NativeExe)
         {

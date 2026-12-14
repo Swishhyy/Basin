@@ -6,9 +6,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Version>0.8.1</Version>
+    <!-- The core library, CLI and tests live in their own projects. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);src/**;tests/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Sibling projects build separately; keep their sources out of the app's default glob. -->
-    <Compile Remove="Basin.Core/**;Basin.Core.Tests/**" />
+    <ProjectReference Include="src/Basin.Core/Basin.Core.csproj" />
   </ItemGroup>
 </Project>
