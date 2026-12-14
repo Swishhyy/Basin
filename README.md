@@ -15,6 +15,23 @@ Already have a model? Skip the pull. Select your model or choose **Import GGUF**
 
 For native tuning, enable **Native llama.cpp** and click **Tune native**. Allow a few minutes for model reloads. Leave **Use tuned profile** checked to apply the winner on the next load. Native mode requires a compatible `llama-server.exe` bundled with Ollama and uses the GGUF's embedded chat template.
 
+## Headless CLI
+
+The `basin` command line tool runs without a desktop on Windows or Linux. It prints detected RAM and NVIDIA GPUs, and with a GGUF file, the model's layer count and an estimated CPU/GPU split. Add `--bandwidth` to measure RAM read speed.
+
+```powershell
+dotnet run -c Release --project src/Basin.Cli -- --bandwidth path\to\model.gguf
+```
+
+## Project layout
+
+| Folder | Contents |
+|---|---|
+| `src/Basin.Core` | Portable library: hardware detection, memory planning, GGUF metadata, bandwidth, tuning strategies |
+| `src/Basin.Cli` | Headless `basin` command |
+| `tests/Basin.Core.Tests` | Unit tests for the core library (`dotnet test tests/Basin.Core.Tests`) |
+| repository root | Windows WPF app (`dotnet run -c Release`) |
+
 ## How it works
 
 ```mermaid
