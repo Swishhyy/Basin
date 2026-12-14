@@ -2,6 +2,8 @@
 
 Basin is a Windows app for running local language models across system RAM and GPU memory. It benchmarks settings on your PC and saves the fastest one that reproduces the baseline replies.
 
+Basin currently runs on Windows only. See [docs/STATUS.md](docs/STATUS.md) for what works today, what is experimental and what is still a goal.
+
 ## Quick start
 
 Install [Ollama for Windows](https://ollama.com/download/windows) and the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0). Open PowerShell in the downloaded or cloned Basin folder.
