@@ -27,7 +27,7 @@ dotnet run -c Release --project src/Basin.Cli -- --bandwidth path\to\model.gguf
 
 | Folder | Contents |
 |---|---|
-| `src/Basin.Core` | Portable library: hardware detection, memory planning, GGUF metadata, bandwidth, tuning strategies |
+| `src/Basin.Core` | Portable library: hardware detection, memory planning, GGUF metadata, bandwidth, tuning strategies, [benchmark harness](docs/benchmarking.md) |
 | `src/Basin.Cli` | Headless `basin` command |
 | `tests/Basin.Core.Tests` | Unit tests for the core library (`dotnet test tests/Basin.Core.Tests`) |
 | repository root | Windows WPF app (`dotnet run -c Release`) |
