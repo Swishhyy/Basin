@@ -1,6 +1,6 @@
 # Benchmark harness
 
-`Basin.Core` contains a backend-independent benchmark harness (`Basin.Benchmarking`). It follows the benchmark protocol: candidates run one at a time, every reply is checked, and a setting is only recommended when it is faster beyond run-to-run noise *and* produces the same output as the baseline.
+`src/Basin.Core` contains a backend-independent benchmark harness (`Basin.Benchmarking`). It follows the benchmark protocol: candidates run one at a time, every reply is checked, and a setting is only recommended when it is faster beyond run-to-run noise *and* produces the same output as the baseline.
 
 It has no UI, GPU or engine dependency, so the same code can serve the desktop app, a future CLI, headless servers and tests.
 
@@ -121,7 +121,5 @@ Cancelling the token unloads the current model and returns the partial report wi
 The tests use a scripted mock backend, so they need no GPU, model or engine:
 
 ```
-dotnet test Basin.Core.Tests
+dotnet test tests/Basin.Core.Tests
 ```
-
-The core and tests target .NET 10 and roll forward to newer runtimes.

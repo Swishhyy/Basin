@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Basin.Benchmarking;
 
-namespace Basin.Core.Tests;
+namespace Basin.Tests;
 
 /// <summary>Scripted engine: each candidate maps to a function (workload, call number) => reply. Records every call.</summary>
 sealed class MockBackend(Dictionary<string, Func<Workload, int, Generation>> replies) : IBenchmarkBackend

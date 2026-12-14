@@ -27,7 +27,7 @@ dotnet run -c Release --project src/Basin.Cli -- --bandwidth path\to\model.gguf
 
 | Folder | Contents |
 |---|---|
-| `src/Basin.Core` | Portable library: hardware detection, memory planning, GGUF metadata, bandwidth, tuning strategies |
+| `src/Basin.Core` | Portable library: hardware detection, memory planning, GGUF metadata, bandwidth, tuning strategies, [benchmark harness](docs/benchmarking.md) |
 | `src/Basin.Cli` | Headless `basin` command |
 | `tests/Basin.Core.Tests` | Unit tests for the core library (`dotnet test tests/Basin.Core.Tests`) |
 | repository root | Windows WPF app (`dotnet run -c Release`) |
@@ -54,5 +54,3 @@ flowchart TD
 **Tuning.** Native mode measures a Python task and a short explanation. It compares the exact text at temperature zero and ranks matching runs using the harmonic mean, `2 / (1/code_speed + 1/prose_speed)`. This gives slower workloads more influence. Matching two samples checks for regressions on those prompts only.
 
 **Benchmark** in native mode runs a quick 64-token counting test. In Ollama mode it compares automatic and adjusted GPU placement. Profiles are stored under `Profiles/` beside the executable.
-
-**Benchmark harness.** `Basin.Core` holds a portable benchmark harness with repeated trials, cold/warm separation and output verification. See [docs/benchmarking.md](docs/benchmarking.md). Run its tests with `dotnet test Basin.Core.Tests`.
